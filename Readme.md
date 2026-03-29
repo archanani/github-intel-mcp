@@ -47,8 +47,6 @@ This script imports the async tool functions from src/server.py and calls:
 
 If these return JSON, the HTTP calls and tool functions work.
 
-Now add install claude desktop app and connect to the MCP server at http://localhost:8000 to use the tools via the UI.
-
 You can also install MCP-Inspector and run it using below command to test the tools:
 ``` powershell
 npm install -g @modelcontextprotocol/inspector
@@ -57,3 +55,25 @@ npm install -g @modelcontextprotocol/inspector
 mcp-inspector --url http://localhost:8000/mcp
 ```
 ![img.png](img.png)
+
+To use via Claude Desktop, add below config to claude_desktop_config.json:
+```json
+{
+  "mcpServers": {
+    "github-intel": {
+      "command": "python",
+      "args": [
+        "-u",
+        "C:/Users/sreea/OneDrive/Documents/idea_workspace/github-intel-mcp/src/server.py"
+      ],
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    }
+  }
+}
+```
+run server on stdio mode like below
+mcp.run(transport="stdio")
+
+![img_1.png](img_1.png)
