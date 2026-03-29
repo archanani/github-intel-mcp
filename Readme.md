@@ -46,3 +46,14 @@ This script imports the async tool functions from src/server.py and calls:
 * developer_profile(username="torvalds")
 
 If these return JSON, the HTTP calls and tool functions work.
+
+Now add install claude desktop app and connect to the MCP server at http://localhost:8000 to use the tools via the UI.
+
+You can also install MCP-Inspector and run it using below command to test the tools:
+``` powershell
+npm install -g @modelcontextprotocol/inspector
+```
+```powershell
+mcp-inspector --url http://localhost:8000/mcp
+```
+![img.png](img.png)
